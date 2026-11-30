@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoneXpert — Hesap Aktivasyonu</title>
+</head>
+<body>
+  <h3>StoneXpert Hesap Aktivasyonu</h3>
+  <p id="status">Bağlantı kontrol ediliyor...</p>
+
+  <div id="email-box" style="display: none; margin-top: 12px;">
+    <p>Güvenlik için e-posta adresinizi doğrulayın:</p>
+    <input type="email" id="email-input" placeholder="ornek@mail.com" />
+    <button id="confirm-btn" type="button">Hesabı Aktifleştir</button>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getAuth,
+      isSignInWithEmailLink,
+      signInWithEmailLink
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLm1ba4_j37w4Gxe1AQLdVbLuJHQDVk_A",
+      authDomain: "stonexpert-n1.firebaseapp.com",
+      projectId: "stonexpert-n1",
+      storageBucket: "stonexpert-n1.firebasestorage.app",
+      messagingSenderId: "1021160341359",
+      appId: "1:1021160341359:web:fc07624e6b5b077eb1729a",
+      measurementId: "G-MD32VZPR6M"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const statusEl = document.getElementById("status");
+    const emailBoxEl = document.getElementById("email-box");
+    const emailInputEl = document.getElementById("email-input");
+    const confirmBtnEl = document.getElementById("confirm-btn");
+
+    async function completeActivation(email) {
+      statusEl.textContent = "Hesabınız aktifleştiriliyor...";
+      emailBoxEl.style.display = "none";
+
+      const result = await signInWithEmailLink(auth, email, window.location.href);
+      window.localStorage.removeItem("emailForSignIn");
+
+      const uid = result.user.uid;
+      await updateDoc(doc(db, "users", uid), {
+        isActive: true,
+        deactivatedAt: null,
+        reactivatedAt: serverTimestamp()
+      });
+
+      statusEl.textContent = "Hesabınız başarıyla aktifleştirildi! Artık uygulamaya dönüp giriş yapabilirsiniz.";
+    }
+
+    if (isSignInWithEmailLink(auth, window.location.href)) {
+      const savedEmail = window.localStorage.getItem("emailForSignIn");
+
+      if (savedEmail) {
+        completeActivation(savedEmail).catch((err) => {
+          statusEl.textContent = "Aktivasyon başarısız: " + err.message;
+        });
+      } else {
+        statusEl.textContent = "Hesabı aktifleştirmek için e-posta adresinizi girin.";
+        emailBoxEl.style.display = "block";
+
+        confirmBtnEl.addEventListener("click", () => {
+          const email = emailInputEl.value.trim();
+          if (!email) {
+            statusEl.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+            return;
+          }
+          completeActivation(email).catch((err) => {
+            statusEl.textContent = "Aktivasyon başarısız: " + err.message;
+          });
+        });
+      }
+    } else {
+      statusEl.textContent = "Geçersiz veya süresi dolmuş aktivasyon bağlantısı.";
+    }
+  </script>
+</body>
+</html>

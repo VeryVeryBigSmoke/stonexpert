@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="welcomeMargin">115dp</dimen>
+    <dimen name="smallButtWidth">130dp</dimen>
+    <dimen name="smallButtHeight">55dp</dimen>
+    <dimen name="buttonCorners">15dp</dimen>
+    <dimen name="mediumButtHeight">55dp</dimen>
+    <dimen name="mediumButtWidth">200dp</dimen>
+    <dimen name="edittextHeight">60dp</dimen>
+</resources>

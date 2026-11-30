@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="80dp"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp">
+
+        <ImageView
+            android:id="@+id/imgAdminOrderProduct"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:scaleType="centerCrop"
+            android:src="@color/g_blue"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/tvAdminOrderProductName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/poppins_light"
+            android:text="Product Name"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvAdminOrderProductPrice"
+            app:layout_constraintStart_toEndOf="@id/imgAdminOrderProduct"
+            app:layout_constraintTop_toTopOf="@id/imgAdminOrderProduct" />
+
+        <TextView
+            android:id="@+id/tvAdminOrderProductM3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/poppins_light"
+            android:text="1.0m x 2.0m x 0.03m (Hacim: 0.06 m³)"
+            android:textColor="@color/g_gray700"
+            android:textSize="11sp"
+            app:layout_constraintEnd_toStartOf="@id/tvAdminOrderProductPrice"
+            app:layout_constraintStart_toEndOf="@id/imgAdminOrderProduct"
+            app:layout_constraintTop_toBottomOf="@id/tvAdminOrderProductName" />
+
+        <TextView
+            android:id="@+id/tvAdminOrderProductQty"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/poppins_light"
+            android:text="Adet: 1"
+            android:textColor="@color/black"
+            android:textSize="11sp"
+            app:layout_constraintEnd_toStartOf="@id/tvAdminOrderProductPrice"
+            app:layout_constraintStart_toEndOf="@id/imgAdminOrderProduct"
+            app:layout_constraintTop_toBottomOf="@id/tvAdminOrderProductM3" />
+
+        <TextView
+            android:id="@+id/tvAdminOrderProductPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_light"
+            android:text="₺ 0.00"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

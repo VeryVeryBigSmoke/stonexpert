@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Yeni Ürün Ekle"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="15dp"/>
+
+        <EditText
+            android:id="@+id/edAddProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ürün Adı"
+            android:inputType="text"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAddProductCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Kategori (ör. Mermer, Granit, Quartz, Porselen)"
+            android:inputType="text"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAddProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="m³ Fiyatı (₺)"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAddProductStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="m³ Stok Miktarı"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAddProductOfferPercentage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="İndirim Oranı (%) (Opsiyonel)"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAddProductDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Açıklama"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ürün Görselleri:"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAddProductImages"
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp"/>
+
+        <Button
+            android:id="@+id/btnAddProductPickImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Görsel Seç"
+            android:backgroundTint="@color/g_blue"
+            android:textColor="@color/white"
+            android:layout_marginBottom="20dp"/>
+
+        <io.writeopia.loadingbutton.customViews.CircularProgressButton
+            android:id="@+id/btnAddProductSave"
+            style="@style/blueButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mediumButtHeight"
+            android:text="Ürünü Kaydet"
+            app:spinning_bar_color="@color/white" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

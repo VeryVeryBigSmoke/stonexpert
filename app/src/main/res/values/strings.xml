@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">StoneXpert</string>
+    <string name="welcome">Doğal Taş İçin Doğru Adres</string>
+    <string name="welcomeSub">Taşın Sanata Dönüşümü...\n</string>
+    <string name="register_title">Kayıt Ol</string>
+    <string name="already_have_account">Zaten bir hesabınız var mı ? Giriş yapın.</string>
+    <string name="hint_first_name">İsim</string>
+    <string name="hint_last_name">Soyad</string>
+    <string name="hint_email">E-posta</string>
+    <string name="hint_password">Şifre</string>
+    <string name="register_button">Şimdi Kayıt Ol</string>
+</resources>

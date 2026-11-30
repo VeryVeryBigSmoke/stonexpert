@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ürünü Düzenle"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="15dp"/>
+
+        <EditText
+            android:id="@+id/edAdminProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ürün Adı"
+            android:inputType="text"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAdminProductCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Kategori (ör. Mermer, Granit, Quartz, Porselen)"
+            android:inputType="text"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAdminProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="m³ Fiyatı (₺)"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAdminProductStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="m³ Stok Miktarı"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAdminProductOfferPercentage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="İndirim Oranı (%) (Opsiyonel)"
+            android:inputType="numberDecimal"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:id="@+id/edAdminProductDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Açıklama"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:autofillHints=""
+            android:background="@drawable/search_box_background"
+            android:padding="12dp"
+            android:layout_marginBottom="15dp"
+            android:textSize="14sp"
+            android:textColor="@color/black"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ürün Görselleri:"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAdminProductImages"
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp"/>
+
+        <Button
+            android:id="@+id/btnAdminAddImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yeni Görsel Ekle"
+            android:backgroundTint="@color/g_blue"
+            android:textColor="@color/white"
+            android:layout_marginBottom="15dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <Button
+                android:id="@+id/btnAdminDeleteProduct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ürünü Sil"
+                android:backgroundTint="#F44336"
+                android:textColor="@color/white"
+                android:layout_marginEnd="10dp"/>
+
+            <Button
+                android:id="@+id/btnAdminSaveProduct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kaydet"
+                android:backgroundTint="@color/g_blue"
+                android:textColor="@color/white"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
