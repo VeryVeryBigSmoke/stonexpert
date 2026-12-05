@@ -25,6 +25,10 @@ class CategoryViewmodel(
     private val _bestProducts = MutableStateFlow<Resource<List<Product>>>(Resource.Unspecified())
     val bestProducts = _bestProducts.asStateFlow()
 
+    private var allOfferProducts = listOf<Product>()
+    private var allBestProducts = listOf<Product>()
+    private var currentQuery = ""
+
     init {
         fetchOfferProducts()
         fetchBestProducts()
@@ -54,9 +58,8 @@ class CategoryViewmodel(
                     }.filter { it.stockInM3 >= 1.0 }
                     val categoryProducts = products.filter { p -> p.category.equals(category.category, ignoreCase = true) }
                     val offerProducts = categoryProducts.filter { p -> p.offerPercentage != null }
-                    viewModelScope.launch {
-                        _offerProducts.emit(Resource.Success(offerProducts))
-                    }
+                    allOfferProducts = offerProducts
+                    filterCategoryProducts(currentQuery)
                 }
             }
     }
@@ -84,10 +87,33 @@ class CategoryViewmodel(
                         p?.copy(id = doc.id, stockInM3 = rawStock ?: 100.0)
                     }.filter { it.stockInM3 >= 1.0 }
                     val categoryProducts = allProducts.filter { p -> p.category.equals(category.category, ignoreCase = true) }
-                    viewModelScope.launch {
-                        _bestProducts.emit(Resource.Success(categoryProducts))
-                    }
+                    allBestProducts = categoryProducts
+                    filterCategoryProducts(currentQuery)
                 }
             }
+    }
+
+    fun searchProducts(query: String) {
+        currentQuery = query
+        filterCategoryProducts(query)
+    }
+
+    private fun filterCategoryProducts(query: String) {
+        viewModelScope.launch {
+            if (query.isBlank()) {
+                _offerProducts.emit(Resource.Success(allOfferProducts))
+                _bestProducts.emit(Resource.Success(allBestProducts))
+            } else {
+                val q = query.trim().lowercase()
+                val filteredOffers = allOfferProducts.filter {
+                    it.name.lowercase().contains(q) || (it.description?.lowercase()?.contains(q) == true)
+                }
+                val filteredBest = allBestProducts.filter {
+                    it.name.lowercase().contains(q) || (it.description?.lowercase()?.contains(q) == true)
+                }
+                _offerProducts.emit(Resource.Success(filteredOffers))
+                _bestProducts.emit(Resource.Success(filteredBest))
+            }
+        }
     }
 }

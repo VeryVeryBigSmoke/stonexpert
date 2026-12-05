@@ -28,6 +28,9 @@ class MainCategoryViewmodel @Inject constructor(
     private val _bestProducts = MutableStateFlow<Resource<List<Product>>>(Resource.Unspecified())
     val bestProducts: StateFlow<Resource<List<Product>>> = _bestProducts.asStateFlow()
 
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
     private var allSpecialProducts = listOf<Product>()
     private var allBestDealsProducts = listOf<Product>()
     private var allBestProducts = listOf<Product>()
@@ -60,9 +63,7 @@ class MainCategoryViewmodel @Inject constructor(
                     p?.copy(id = doc.id, stockInM3 = rawStock ?: 100.0)
                 }.filter { it.stockInM3 >= 1.0 }
                 allSpecialProducts = specialProductsList
-                viewModelScope.launch {
-                    _specialProducts.emit(Resource.Success(specialProductsList))
-                }
+                filterProductsByCurrentQuery()
             }
         }
     }
@@ -90,9 +91,7 @@ class MainCategoryViewmodel @Inject constructor(
                 }.filter { it.stockInM3 >= 1.0 }
                 val bestDealsProducts = products.filter { it.offerPercentage != null }
                 allBestDealsProducts = bestDealsProducts
-                viewModelScope.launch {
-                    _bestDealsProducts.emit(Resource.Success(bestDealsProducts))
-                }
+                filterProductsByCurrentQuery()
             }
         }
     }
@@ -118,9 +117,7 @@ class MainCategoryViewmodel @Inject constructor(
                     p?.copy(id = doc.id, stockInM3 = rawStock ?: 100.0)
                 }.filter { it.stockInM3 >= 1.0 }
                 allBestProducts = bestProducts
-                viewModelScope.launch {
-                    _bestProducts.emit(Resource.Success(bestProducts))
-                }
+                filterProductsByCurrentQuery()
             }
         }
     }
@@ -129,6 +126,12 @@ class MainCategoryViewmodel @Inject constructor(
      * Kullanıcının arama çubuğuna girdiği metne göre ürün adı ve açıklamasında canlı filtreleme yap
      */
     fun searchProducts(query: String) {
+        _searchQuery.value = query
+        filterProductsByCurrentQuery()
+    }
+
+    private fun filterProductsByCurrentQuery() {
+        val query = _searchQuery.value
         viewModelScope.launch {
             if (query.isBlank()) {
                 _specialProducts.emit(Resource.Success(allSpecialProducts))
